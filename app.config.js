@@ -1,0 +1,22 @@
+import 'dotenv/config';
+
+export default {
+  name: 'rate-repository-app',
+  slug: 'rate-repository-app',
+  version: '1.0.0',
+  orientation: 'portrait',
+  userInterfaceStyle: 'light',
+  newArchEnabled: true,
+  extra: {
+    env: process.env.ENV,
+    apolloUri: process.env.APOLLO_URI,
+  },
+  ios: {
+    supportsTablet: true
+  },
+  android: {
+    edgeToEdgeEnabled: true
+  },
+  web: {
+  }
+};

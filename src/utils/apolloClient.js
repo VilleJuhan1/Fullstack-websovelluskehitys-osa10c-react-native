@@ -1,9 +1,11 @@
 import { ApolloClient, InMemoryCache } from '@apollo/client';
 
-
-const createApolloClient = () => {
+const createApolloClient = ({url}) => {
+  console.log('createApolloClient called with url:', url);
+  const apolloUri = url || 'http://localhost:4000/graphql';
+  
   return new ApolloClient({
-    uri: 'http://localhost:4000/graphql',
+    uri: apolloUri,
     cache: new InMemoryCache(),
   });
 };
