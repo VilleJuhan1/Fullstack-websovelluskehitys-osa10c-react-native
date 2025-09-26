@@ -1,5 +1,6 @@
 import { useMutation } from '@apollo/client';
 import { LOGIN } from '../graphql/queries';
+import AuthStorage from '../utils/authStorage';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -15,7 +16,7 @@ const useSignIn = () => {
     
     if (data?.login?.accessToken) {
       // Store the token for future use
-      await AsyncStorage.setItem('accessToken', data.login.accessToken);
+      await AuthStorage.setAccessToken(data.login.accessToken);
     }
     
     return { data }; // Return the expected format
