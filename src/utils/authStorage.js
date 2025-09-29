@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-
+// Luokka, joka hoitaa autentikointitietojen säilytyksen AsyncStorageen
 class AuthStorage {
   constructor(namespace = 'auth') {
     this.namespace = namespace;

@@ -5,6 +5,7 @@ import { LOGIN } from '../graphql/queries';
 //import AuthStorageContext from '../contexts/AuthStorageContext';
 import useAuthStorage from '../hooks/useAuthStorage';
 
+// Koukku, joka hoitaa kirjautumisen ja uloskirjautumisen
 export const useSignIn = () => {
   const authStorage = useAuthStorage();
   const client = useApolloClient();
@@ -21,22 +22,23 @@ export const useSignIn = () => {
     if (data?.authenticate?.accessToken) {
       console.log('Storing access token:', data.authenticate.accessToken);
       await authStorage.setAccessToken(data.authenticate.accessToken);
-      await client.resetStore(); // Clear cached data after login
+      await client.resetStore(); // Tyhjennä välimuisti kirjautumisen jälkeen
     }
     
-    return { data }; // Return the expected format
+    return { data };
   };
 
   return [signIn, result];
 };
 
+// Koukku, joka hoitaa uloskirjautumisen. Oltaisiin voitu refaktoroida omaksi tiedostoksi.
 export const useSignOut = () => {
   const authStorage = useAuthStorage();
   const client = useApolloClient();
 
   const signOut = async () => {
     await authStorage.removeAccessToken();
-    await client.resetStore(); // Clear cached data after logout
+    await client.resetStore(); // Tyhjennä välimuisti uloskirjautumisen jälkeen
   };
 
   return signOut;

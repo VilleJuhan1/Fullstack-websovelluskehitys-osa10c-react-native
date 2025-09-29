@@ -40,5 +40,3 @@ export const ME = gql`
     }
   }
 `;
-
-// other queries...

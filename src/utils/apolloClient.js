@@ -2,6 +2,7 @@ import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import Constants from 'expo-constants';
 import { setContext } from '@apollo/client/link/context';
 
+// Funktio, joka luo Apollo Clientin, joka lisää access tokenin jokaisen pyynnön headeriin
 const createApolloClient = (authStorage) => {
   const httpLink = createHttpLink({
     uri: Constants.expoConfig.extra.apolloUri || 'http://localhost:4000/graphql',

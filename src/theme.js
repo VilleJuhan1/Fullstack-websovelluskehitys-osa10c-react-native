@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+// Teemamäärittely, jota olisi pitänyt käyttää enemmän
 const theme = {
   colors: {
     textPrimary: '#24292e',

@@ -4,9 +4,6 @@ import { ApolloProvider } from '@apollo/client';
 import createApolloClient from './src/utils/apolloClient';
 import Constants from 'expo-constants';
 import Main from './src/components/Main';
-
-//const apolloClient = createApolloClient({url: Constants.expoConfig.extra.apolloUri});
-
 import AuthStorage from './src/utils/authStorage';
 import AuthStorageContext from './src/contexts/AuthStorageContext';
 
