@@ -5,6 +5,7 @@ import AppBarLink from './AppBarLink';
 import IsSignedIn from './IsSignedIn';
 import { useSignOut } from '../hooks/useSignIn';
 
+// Yläpalkin tyyli
 const styles = StyleSheet.create({
   container: {
     paddingTop: Constants.statusBarHeight + 10,
@@ -20,12 +21,12 @@ const styles = StyleSheet.create({
   }
 });
 
+// Yläpalkki navigointilinkkeineen
 const AppBar = () => {
   const signOut = useSignOut();
 
   const handleSignOut = async () => {
-    await signOut();
-    // Navigation to "/" will happen automatically due to client.resetStore()
+    await signOut(); // resetStore palauttaa etusivulle ilman erillistä navigointia
   };
 
   return (

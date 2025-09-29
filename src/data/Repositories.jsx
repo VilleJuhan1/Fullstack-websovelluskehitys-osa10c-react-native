@@ -1,3 +1,5 @@
+// Redundantti tiedosto, jota käytettiin ennen Apollo Clientin käyttöönottoa
+// Sisältää kovakoodatut esimerkkirepositoriot
 export const repositories = [
   {
     id: 'jaredpalmer.formik',

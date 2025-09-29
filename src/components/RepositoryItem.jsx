@@ -1,6 +1,7 @@
 import { View, Image, StyleSheet } from 'react-native';
 import Text from './Text';
 
+// Yksittäisen repositorion tyyli, joka pitäisi refaktoroida muualle
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -40,6 +41,7 @@ const styles = StyleSheet.create({
   },
 });
 
+// Yksittäisen repositorion renderöivä komponentti
 const RepositoryItem = ({ repository }) => {
   return (
     <View style={styles.container}>

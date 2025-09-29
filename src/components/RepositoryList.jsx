@@ -12,13 +12,13 @@ const styles = StyleSheet.create({
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
+// Listaa repositoriot käyttäen FlatList-komponenttia
 const RepositoryList = () => {
   const { repositories, loading, refetch } = useRepositories();
 
   if (loading) return <Text>Loading...</Text>;
   console.log(repositories);
 
-  // Get the nodes from the edges array
   const repositoryNodes = repositories?.edges?.map(edge => edge.node) || [];
 
   return (

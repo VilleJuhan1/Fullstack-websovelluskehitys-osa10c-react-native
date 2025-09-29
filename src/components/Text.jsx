@@ -2,6 +2,7 @@ import { Text as NativeText, StyleSheet } from 'react-native';
 
 import theme from '../theme';
 
+// Tekstikomponentti, joka tukee teeman mukaisia värejä, fonttikokoja ja -painoja
 const styles = StyleSheet.create({
   text: {
     color: theme.colors.textPrimary,

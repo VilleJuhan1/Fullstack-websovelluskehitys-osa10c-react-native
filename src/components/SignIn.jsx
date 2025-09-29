@@ -6,6 +6,7 @@ import * as yup from 'yup';
 import { useSignIn } from '../hooks/useSignIn';
 import { useNavigate } from 'react-router-native';
 
+// Yksinkertainen validointiskeema kirjautumislomakkeelle
 const validationSchema = yup.object().shape({
   username: yup
     .string()
@@ -16,6 +17,7 @@ const validationSchema = yup.object().shape({
     .required('Password is required'),
 });
 
+// Kirjautumislomakkeen tyyli, joka pitäisi refaktoroida muualle
 const styles = StyleSheet.create({
   container: {
     justifyContent: 'center',
@@ -41,6 +43,7 @@ const styles = StyleSheet.create({
   },
 });
 
+// Kirjautumislomake, joka käyttää Formikia ja Yup:ia
 const LoginForm = ({ onSubmit }) => {
   const formik = useFormik({
     initialValues: {

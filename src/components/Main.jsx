@@ -12,6 +12,7 @@ const styles = StyleSheet.create({
   },
 });
 
+// Sovelluksen runko, jossa yläpalkki ja reititys
 const Main = () => {
   return (
     <View style={styles.container}>
