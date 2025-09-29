@@ -3,7 +3,8 @@ import { View, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
 import theme from '../theme';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import useSignIn from '../hooks/useSignIn';
+import { useSignIn } from '../hooks/useSignIn';
+import { useNavigate } from 'react-router-native';
 
 const validationSchema = yup.object().shape({
   username: yup
@@ -88,17 +89,18 @@ const LoginForm = ({ onSubmit }) => {
 
 const SignIn = () => {
   const [signIn] = useSignIn();
+  const navigate = useNavigate();
 
   const handleLogin = async (values) => {
     const { username, password } = values;
 
     try {
       const { data } = await signIn({ username, password });
-      console.log('Login successful:', data);
-      
-      if (data?.login?.accessToken) {
-        console.log('Access token received:', data.login.accessToken);
-        // TODO: Navigate to main app or refresh user state
+      console.log('Login data:', data);
+
+      if (data?.authenticate?.accessToken) {
+        console.log('Access token received:', data.authenticate.accessToken);
+        navigate('/'); // Navigate to home on successful login
       }
     } catch (e) {
       console.log('Login failed:', e);

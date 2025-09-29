@@ -1,7 +1,9 @@
-import { View, StyleSheet, ScrollView } from 'react-native';
+import { View, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Link } from 'react-router-native';
 import Constants from 'expo-constants';
 import AppBarLink from './AppBarLink';
+import IsSignedIn from './IsSignedIn';
+import { useSignOut } from '../hooks/useSignIn';
 
 const styles = StyleSheet.create({
   container: {
@@ -19,17 +21,34 @@ const styles = StyleSheet.create({
 });
 
 const AppBar = () => {
+  const signOut = useSignOut();
+
+  const handleSignOut = async () => {
+    await signOut();
+    // Navigation to "/" will happen automatically due to client.resetStore()
+  };
+
   return (
     <View style={styles.container}>
       <ScrollView horizontal>
         <Link to="/" style={styles.text} underlayColor="transparent">
           <AppBarLink>Repositories</AppBarLink>
         </Link>
-        <Link to="/signin" style={styles.text} underlayColor="transparent">
-          <AppBarLink>Sign In</AppBarLink>
-        </Link>
+        
+        <IsSignedIn 
+          fallback={
+            <Link to="/signin" style={styles.text} underlayColor="transparent">
+              <AppBarLink>Sign In</AppBarLink>
+            </Link>
+          }
+        >
+          <Pressable onPress={handleSignOut} style={styles.text}>
+            <AppBarLink>Sign Out</AppBarLink>
+          </Pressable>
+        </IsSignedIn>
       </ScrollView>
     </View>
   );
 };
+
 export default AppBar;

@@ -28,4 +28,13 @@ export const LOGIN = gql`
   }
 `;
 
+export const ME = gql`
+  query getCurrentUser {
+    me {
+      id
+      username
+    }
+  }
+`;
+
 // other queries...
