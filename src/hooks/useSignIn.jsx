@@ -17,10 +17,10 @@ export const useSignIn = () => {
 
   const signIn = async ({ username, password }) => {
     const { data } = await login({ variables: { username, password } });
-    console.log('Login mutation data:', data);
+    //console.log('Login mutation data:', data);
 
     if (data?.authenticate?.accessToken) {
-      console.log('Storing access token:', data.authenticate.accessToken);
+      //console.log('Storing access token:', data.authenticate.accessToken);
       await authStorage.setAccessToken(data.authenticate.accessToken);
       await client.resetStore(); // Tyhjennä välimuisti kirjautumisen jälkeen
     }

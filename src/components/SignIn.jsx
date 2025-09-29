@@ -99,10 +99,10 @@ const SignIn = () => {
 
     try {
       const { data } = await signIn({ username, password });
-      console.log('Login data:', data);
+      //console.log('Login data:', data);
 
       if (data?.authenticate?.accessToken) {
-        console.log('Access token received:', data.authenticate.accessToken);
+        //console.log('Access token received:', data.authenticate.accessToken);
         navigate('/'); // Navigate to home on successful login
       }
     } catch (e) {

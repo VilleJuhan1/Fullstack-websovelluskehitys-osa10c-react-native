@@ -17,7 +17,7 @@ const RepositoryList = () => {
   const { repositories, loading, refetch } = useRepositories();
 
   if (loading) return <Text>Loading...</Text>;
-  console.log(repositories);
+  //console.log(repositories);
 
   const repositoryNodes = repositories?.edges?.map(edge => edge.node) || [];
 

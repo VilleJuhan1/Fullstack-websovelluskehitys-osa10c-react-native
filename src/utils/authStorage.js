@@ -13,7 +13,7 @@ class AuthStorage {
 
   setAccessToken(accessToken) {
     AsyncStorage.setItem('accessToken', accessToken);
-    console.log('Access token stored:', accessToken);
+    //console.log('Access token stored:', accessToken);
   }
 
   removeAccessToken() {
